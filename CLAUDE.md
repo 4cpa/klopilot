@@ -28,21 +28,21 @@ mit Berücksichtigung lokaler Gepflogenheiten.
 
 ## 2. Tech-Stack (verbindlich)
 
-| Schicht            | Technologie                                                                     |
-| ------------------ | ------------------------------------------------------------------------------- |
-| Monorepo           | Turborepo + pnpm Workspaces                                                     |
-| Backend            | NestJS 10 (TypeScript), Prisma ORM                                              |
-| Datenbank          | PostgreSQL 16 + PostGIS 3                                                       |
-| Cache / Rate-Limit | Redis 7                                                                         |
-| Suche              | Meilisearch                                                                     |
-| Object Storage     | MinIO (lokal) / S3-kompatibel (prod)                                            |
-| Web-Frontend       | Next.js 14 (App Router), TailwindCSS, MapLibre GL JS                            |
-| Mobile             | Expo SDK 51 + React Native, react-native-maps                                   |
-| Auth               | Auth.js (Web), eigener JWT-Flow (Mobile), OAuth Google/Apple, E-Mail Magic Link |
-| Validation         | Zod (shared in `packages/shared-types`)                                         |
-| Tests              | Vitest (unit), Playwright (web e2e), Detox (mobile e2e)                         |
-| CI/CD              | GitHub Actions                                                                  |
-| Container          | Docker / Docker Compose (lokal); Infomaniak CH (prod)                           |
+| Schicht            | Technologie                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| Monorepo           | Turborepo + pnpm Workspaces                                                                        |
+| Backend            | NestJS 10 (TypeScript), Prisma ORM                                                                 |
+| Datenbank          | PostgreSQL 16 + PostGIS 3                                                                          |
+| Cache / Rate-Limit | Redis 7                                                                                            |
+| Suche              | Meilisearch                                                                                        |
+| Object Storage     | MinIO (lokal) / S3-kompatibel (prod)                                                               |
+| Web-Frontend       | Next.js 14 (App Router), TailwindCSS, MapLibre GL JS                                               |
+| Mobile             | Expo SDK 51 + React Native, react-native-maps                                                      |
+| Auth               | Auth.js (Web), eigener JWT-Flow (Mobile), OAuth Google/Apple, E-Mail Magic Link                    |
+| Validation         | Zod (shared in `packages/shared-types`)                                                            |
+| Tests              | Vitest (unit), Playwright (web e2e), Detox (mobile e2e)                                            |
+| CI/CD              | GitHub Actions                                                                                     |
+| Container          | Docker / Docker Compose (lokal); Infomaniak Cloud-Server CH (prod, geteilt mit einjob/weckmichauf) |
 
 ## 3. Repo-Struktur
 
@@ -268,6 +268,7 @@ Privat­toiletten · Public API
   - `docs/INTERNATIONALIZATION.md` — i18n (31 Sprachen, RTL, Sprache hinzufügen)
   - `docs/TESTING.md` — Test-Strategie & Anleitung
   - `docs/adr/` — Architektur-Entscheide (i18n/RTL, Hosting Infomaniak, OSM-Seed)
+  - `docs/INFRASTRUCTURE.md` — Produktionsserver, Pfade, DNS/Cloudflare, Deploy, Backup (Stand 2026-12-01)
 - Bei Unsicherheit: kleinerer, reversibler Schritt schlägt großen Wurf.
 - Geo-/Datenschutz-relevante Änderungen nie ohne Review.
 - Kein Schreiben auf `main` — immer PR.
