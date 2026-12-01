@@ -4,11 +4,14 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import fastifyCookie from '@fastify/cookie';
 import multipart from '@fastify/multipart';
 import { AppModule } from './app.module';
+import { requestLogSerializer } from './common/utils/log-redaction';
 
 async function bootstrap() {
   // Plugins VOR NestJS-Initialisierung am Adapter registrieren,
   // damit Fastify den Content-Type-Parser kennt bevor Routen aufgebaut werden
-  const adapter = new FastifyAdapter({ logger: true });
+  // Request-Logs ohne Standort und Token: Koordinaten (lat/lng, Kartenausschnitt)
+  // und Zugangsdaten in der Query werden vor dem Schreiben geschwärzt.
+  const adapter = new FastifyAdapter({ logger: { serializers: { req: requestLogSerializer } } });
   await adapter.getInstance().register(fastifyCookie);
   await adapter.getInstance().register(multipart, {
     limits: {
