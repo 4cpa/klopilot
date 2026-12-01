@@ -298,6 +298,7 @@
     "login_required": "Lūdzu, vispirms piesakies profila cilnē.",
     "location_denied": "Nav piekļuves atrašanās vietai",
     "location_failed": "Neizdevās noteikt atrašanās vietu",
+    "location_coarse": "Tava atrašanās vieta ir tikai aptuvena (precizitāte apmēram {{km}} km). Ja tā nav pareiza, pārvieto karti.",
     "generic": "Nezināma kļūda",
     "upload_failed": "Augšupielāde neizdevās"
   },

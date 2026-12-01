@@ -298,6 +298,7 @@
     "login_required": "Logga in på fliken Profil först.",
     "location_denied": "Ingen åtkomst till plats",
     "location_failed": "Kunde inte bestämma platsen",
+    "location_coarse": "Din plats är bara ungefärlig (noggrannhet ca {{km}} km). Om den är fel, flytta kartan.",
     "generic": "Okänt fel",
     "upload_failed": "Uppladdning misslyckades"
   },

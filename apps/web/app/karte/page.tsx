@@ -12,6 +12,8 @@ import {
   type ToiletCluster,
 } from '@/lib/api';
 import { useGeoLocation, useAuth } from '@/lib/hooks';
+import { coarseLocationKm } from '@/lib/coarse-location';
+import { CoarseLocationHint } from '@/components/ui/CoarseLocationHint';
 import { AppBar } from '@/components/ui/AppBar';
 import { FilterBar, DEFAULT_FILTERS, type MapFilters } from '@/components/map/FilterBar';
 import { ProfileSidebar } from '@/components/ui/ProfileSidebar';
@@ -44,7 +46,11 @@ type Sheet = 'none' | 'detail' | 'rate' | 'add' | 'login';
 function KarteInner() {
   const { t } = useTranslation();
   const searchParams = useSearchParams();
-  const { pos } = useGeoLocation();
+  const { pos, accuracy: geoAccuracy } = useGeoLocation();
+  // Genauigkeit der letzten Ortung über den Standort-Button (hat Vorrang vor der Start-Ortung)
+  const [buttonAccuracy, setButtonAccuracy] = useState<number | null>(null);
+  const [coarseHintDismissed, setCoarseHintDismissed] = useState(false);
+  const coarseKm = coarseLocationKm(buttonAccuracy ?? geoAccuracy);
   const { user } = useAuth();
   const [toiletList, setToiletList] = useState<Toilet[]>([]);
   // Serverseitig aggregierte Cluster (aktiv wenn Viewport zu dicht für Details)
@@ -331,7 +337,13 @@ function KarteInner() {
           mapStyle={mapStyle}
           compassEnabled={compassEnabled}
           onBearingChange={handleBearingChange}
+          onUserLocation={setButtonAccuracy}
         />
+
+        {/* Nur bei grober Ortung (Radius >= 5 km); bei genauer Ortung kein Hinweis */}
+        {coarseKm !== null && !coarseHintDismissed && activeSheet !== 'add' && (
+          <CoarseLocationHint km={coarseKm} onClose={() => setCoarseHintDismissed(true)} />
+        )}
 
         <AppBar
           onLoginClick={() => setActiveSheet('login')}

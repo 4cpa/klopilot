@@ -298,6 +298,7 @@
     "login_required": "Veuillez d'abord vous connecter dans l'onglet Profil.",
     "location_denied": "Accès à la position refusé",
     "location_failed": "Impossible de déterminer la position",
+    "location_coarse": "Votre position n'est qu'approximative (précision d'environ {{km}} km). Si elle est incorrecte, déplacez la carte.",
     "generic": "Erreur inconnue",
     "upload_failed": "Échec du téléchargement"
   },

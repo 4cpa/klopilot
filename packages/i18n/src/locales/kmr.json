@@ -298,6 +298,7 @@
     "login_required": "Ji kerema xwe pêşî di tabê Profîl de têkeve.",
     "location_denied": "Gihîştina cih tune",
     "location_failed": "Cih nehat diyarkirin",
+    "location_coarse": "Cihê te tenê bi texmînî hatiye diyarkirin (rastbûn nêzîkî {{km}} km). Ger rast nebe, nexşeyê bilivîne.",
     "generic": "Çewtiya nenas",
     "upload_failed": "Barkirin têk çû"
   },

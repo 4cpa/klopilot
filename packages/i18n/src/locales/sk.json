@@ -298,6 +298,7 @@
     "login_required": "Najprv sa prihláste v záložke Profil.",
     "location_denied": "Žiadny prístup k polohe",
     "location_failed": "Polohu sa nepodarilo zistiť",
+    "location_coarse": "Tvoja poloha je len približná (presnosť asi {{km}} km). Ak nie je správna, posuň mapu.",
     "generic": "Neznáma chyba",
     "upload_failed": "Nahrávanie zlyhalo"
   },

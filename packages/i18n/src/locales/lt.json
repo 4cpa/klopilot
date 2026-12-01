@@ -298,6 +298,7 @@
     "login_required": "Pirmiausia prisijunkite profilio kortelėje.",
     "location_denied": "Nėra prieigos prie vietos",
     "location_failed": "Nepavyko nustatyti vietos",
+    "location_coarse": "Tavo vieta nustatyta tik apytiksliai (tikslumas apie {{km}} km). Jei ji neteisinga, perstumk žemėlapį.",
     "generic": "Nežinoma klaida",
     "upload_failed": "Įkėlimas nepavyko"
   },

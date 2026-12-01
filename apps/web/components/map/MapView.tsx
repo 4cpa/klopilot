@@ -424,6 +424,8 @@ interface Props {
   compassEnabled?: boolean;
   /** Aktuelles Bearing in Grad (0–360 im Uhrzeigersinn ab Nord) */
   onBearingChange?: (bearing: number) => void;
+  /** Wird bei jeder Ortung über den Standort-Button aufgerufen (Genauigkeitsradius in Metern). */
+  onUserLocation?: (accuracyM: number) => void;
 }
 
 export default function MapView({
@@ -440,6 +442,7 @@ export default function MapView({
   mapStyle = 'satellite',
   compassEnabled = false,
   onBearingChange,
+  onUserLocation,
 }: Props) {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -462,6 +465,7 @@ export default function MapView({
   const onMoveEndRef = useRef(onMoveEnd);
   const onMapClickRef = useRef(onMapClick);
   const onBearingChangeRef = useRef(onBearingChange);
+  const onUserLocationRef = useRef(onUserLocation);
   const onSelectRef = useRef(onSelect);
   // Ref für Heatmap-Zustand — wird nach Style-Wechsel neu angewendet
   const heatmapStateRef = useRef({ show: showHeatmap, points: heatmapPoints });
@@ -471,6 +475,7 @@ export default function MapView({
     onMoveEndRef.current = onMoveEnd;
     onMapClickRef.current = onMapClick;
     onBearingChangeRef.current = onBearingChange;
+    onUserLocationRef.current = onUserLocation;
     onSelectRef.current = onSelect;
   });
 
@@ -498,13 +503,15 @@ export default function MapView({
       new maplibregl.NavigationControl({ showCompass: false }),
       'bottom-right',
     );
-    mapRef.current.addControl(
-      new maplibregl.GeolocateControl({
-        positionOptions: { enableHighAccuracy: true },
-        trackUserLocation: true,
-      }),
-      'bottom-right',
-    );
+    const geolocateControl = new maplibregl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true },
+      trackUserLocation: true,
+    });
+    // Genauigkeit der Ortung melden, damit die Seite bei grober Ortung hinweisen kann
+    geolocateControl.on('geolocate', (e: GeolocationPosition) => {
+      onUserLocationRef.current?.(e.coords.accuracy);
+    });
+    mapRef.current.addControl(geolocateControl, 'bottom-right');
 
     // ── Map Move: Toiletten nachladen (debounced 500 ms) ──────────────────
     const handleMoveEnd = () => {

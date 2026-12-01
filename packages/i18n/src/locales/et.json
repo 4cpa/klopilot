@@ -298,6 +298,7 @@
     "login_required": "Palun logi esmalt profiili vahekaardil sisse.",
     "location_denied": "Asukohale ligipääsu pole",
     "location_failed": "Asukohta ei õnnestunud tuvastada",
+    "location_coarse": "Sinu asukoht on vaid ligikaudne (täpsus umbes {{km}} km). Kui see ei klapi, liiguta kaarti.",
     "generic": "Tundmatu viga",
     "upload_failed": "Üleslaadimine ebaõnnestus"
   },

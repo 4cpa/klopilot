@@ -298,6 +298,7 @@
     "login_required": "Kirjaudu ensin sisään Profiili-välilehdellä.",
     "location_denied": "Ei sijaintioikeutta",
     "location_failed": "Sijaintia ei voitu määrittää",
+    "location_coarse": "Sijaintisi on vain likimääräinen (tarkkuus noin {{km}} km). Jos se on väärä, siirrä karttaa.",
     "generic": "Tuntematon virhe",
     "upload_failed": "Lataus epäonnistui"
   },

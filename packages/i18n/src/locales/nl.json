@@ -298,6 +298,7 @@
     "login_required": "Log eerst in via het Profiel-tabblad.",
     "location_denied": "Geen toegang tot locatie",
     "location_failed": "Locatie kon niet worden bepaald",
+    "location_coarse": "Je locatie is slechts bij benadering bepaald (nauwkeurigheid ca. {{km}} km). Klopt ze niet, verschuif dan de kaart.",
     "generic": "Onbekende fout",
     "upload_failed": "Upload mislukt"
   },

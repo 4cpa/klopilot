@@ -41,6 +41,8 @@ export function useTheme() {
 
 export function useGeoLocation() {
   const [pos, setPos] = useState<[number, number] | null>(null);
+  // Radius der Ortung in Metern (grobe WLAN/IP-Ortung ergibt grosse Werte)
+  const [accuracy, setAccuracy] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -48,7 +50,10 @@ export function useGeoLocation() {
       setError('Geolocation nicht verfügbar');
       return;
     }
-    const onOk = (p: GeolocationPosition) => setPos([p.coords.longitude, p.coords.latitude]);
+    const onOk = (p: GeolocationPosition) => {
+      setPos([p.coords.longitude, p.coords.latitude]);
+      setAccuracy(p.coords.accuracy);
+    };
 
     // Erst grobe, schnelle Ortung (WLAN/IP — funktioniert auch ohne GPS, z. B.
     // auf Desktops). Bei Fehler/Timeout ein Versuch mit hoher Genauigkeit.
@@ -70,5 +75,5 @@ export function useGeoLocation() {
     );
   }, []);
 
-  return { pos, error };
+  return { pos, accuracy, error };
 }

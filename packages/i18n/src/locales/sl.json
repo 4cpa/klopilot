@@ -298,6 +298,7 @@
     "login_required": "Najprej se prijavi v zavihku Profil.",
     "location_denied": "Ni dostopa do lokacije",
     "location_failed": "Lokacije ni bilo mogoče določiti",
+    "location_coarse": "Tvoja lokacija je le približna (natančnost približno {{km}} km). Če ni pravilna, premakni zemljevid.",
     "generic": "Neznana napaka",
     "upload_failed": "Nalaganje ni uspelo"
   },

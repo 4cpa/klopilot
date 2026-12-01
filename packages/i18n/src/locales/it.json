@@ -298,6 +298,7 @@
     "login_required": "Prima accedi nella scheda Profilo.",
     "location_denied": "Nessun accesso alla posizione",
     "location_failed": "Impossibile determinare la posizione",
+    "location_coarse": "La tua posizione è solo approssimativa (precisione di circa {{km}} km). Se non è corretta, sposta la mappa.",
     "generic": "Errore sconosciuto",
     "upload_failed": "Caricamento fallito"
   },
