@@ -24,6 +24,9 @@ jobs:
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment: production   # GitHub Environment mit Schutzregeln + Secrets
+    permissions:
+      contents: read
+      packages: read          # GITHUB_TOKEN darf die Images aus GHCR ziehen
 
     steps:
       - name: Resolve image tag
@@ -56,8 +59,10 @@ jobs:
             set -euo pipefail
             export REGISTRY="ghcr.io/4cpa"
             export TAG="${{ steps.tag.outputs.tag }}"
-            export GHCR_TOKEN="${{ secrets.GHCR_TOKEN }}"
-            export GHCR_USER="4cpa"
+            # Kurzlebiges Token dieses Workflow-Laufs statt eines persönlichen
+            # Tokens (läuft nie ab, kein Secret GHCR_TOKEN mehr nötig)
+            export GHCR_TOKEN="${{ secrets.GITHUB_TOKEN }}"
+            export GHCR_USER="${{ github.actor }}"
             bash /opt/klopilot/deploy.sh
 
       - name: Notify on failure
