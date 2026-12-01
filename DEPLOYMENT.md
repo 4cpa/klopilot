@@ -7,7 +7,7 @@ GitHub Actions (CI → Deploy)
         │
         │ SSH → deploy.sh
         ▼
-Infomaniak VPS — CH (Ubuntu 24.04)
+Infomaniak Cloud-Server — CH (Ubuntu 26.04, gemeinsam mit einjob.ch und weckmichauf.ch)
   ├── Traefik v3  (Reverse Proxy, Let's Encrypt)
   ├── PostgreSQL 16 + PostGIS 3.4
   ├── Redis 7
@@ -37,7 +37,7 @@ Infomaniak VPS — CH (Ubuntu 24.04)
 
 ### Voraussetzungen
 
-- Infomaniak VPS / Public Cloud, CH (Ubuntu 24.04, ≥ 2 vCPU, ≥ 4 GB RAM)
+- Infomaniak Cloud-Server, CH (Ubuntu 26.04, ≥ 2 vCPU, ≥ 4 GB RAM; produktiv: 4 vCPU / 12 GB / 250 GB, geteilt mit einjob.ch und weckmichauf.ch)
 - Domain `klopilot.ch` mit DNS-Zugang
 - GitHub-Konto mit Schreibzugriff auf `4cpa/klopilot`
 
@@ -285,7 +285,9 @@ docker exec klopilot-postgres pg_dump -U klopilot klopilot \
 find /opt/backups -name "*.sql.gz" -mtime +30 -delete
 ```
 
-MinIO-Backup: Infomaniak Swiss Backup / Object Storage als Secondary via `mc mirror`.
+MinIO-Backup: Das Volume wird täglich im Server-Backup (`/usr/local/bin/backup-all.sh`, 02:30) mitgesichert und verschlüsselt nach Infomaniak Swiss Backup gespiegelt.
+
+> **Hinweis (Stand 1. Dezember 2026):** Der Produktionsbetrieb läuft auf einem gemeinsamen Cloud-Server. Pfade, Backup, DNS und Deployment sind in [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) beschrieben. Dort stehen auch die Abweichungen zu dieser Erstinstallations-Anleitung.
 
 ---
 

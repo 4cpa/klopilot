@@ -7,18 +7,18 @@
 
 ## 1. Infrastruktur-Übersicht (Produktion)
 
-| Komponente           | Wo               | Details                                 |
-| -------------------- | ---------------- | --------------------------------------- |
-| VPS                  | Infomaniak (CH)  | Ubuntu 24.04 LTS, `/opt/klopilot`       |
-| Reverse Proxy        | Traefik v3       | Port 80/443, Auto-TLS via Let's Encrypt |
-| API                  | Docker Container | `ghcr.io/4cpa/klopilot-api:latest`      |
-| Web                  | Docker Container | `ghcr.io/4cpa/klopilot-web:latest`      |
-| PostgreSQL + PostGIS | Docker Container | Volume `/opt/klopilot/data/postgres`    |
-| Redis                | Docker Container | Volume `/opt/klopilot/data/redis`       |
-| MinIO                | Docker Container | Volume `/opt/klopilot/data/minio`       |
-| Meilisearch          | Docker Container | Volume `/opt/klopilot/data/meili`       |
+| Komponente           | Wo               | Details                                                      |
+| -------------------- | ---------------- | ------------------------------------------------------------ |
+| Cloud-Server         | Infomaniak (CH)  | Ubuntu 26.04 LTS, `/opt/klopilot` (Symlink)                  |
+| Reverse Proxy        | Traefik v3       | Port 80/443, Auto-TLS via Let's Encrypt                      |
+| API                  | Docker Container | `ghcr.io/4cpa/klopilot-api:latest`                           |
+| Web                  | Docker Container | `ghcr.io/4cpa/klopilot-web:latest`                           |
+| PostgreSQL + PostGIS | Docker Container | Volume `klopilot_postgres_data` (`/mnt/data/docker/volumes`) |
+| Redis                | Docker Container | Volume `klopilot_redis_data`                                 |
+| MinIO                | Docker Container | Volume `klopilot_minio_data`                                 |
+| Meilisearch          | Docker Container | Volume `klopilot_meili_data`                                 |
 
-Alle Services laufen über `docker-compose.prod.yml`.
+Alle Services laufen über `docker-compose.prod.yml`. Der Server wird gemeinsam mit einjob.ch und weckmichauf.ch betrieben, Details siehe [`INFRASTRUCTURE.md`](INFRASTRUCTURE.md).
 
 ---
 
@@ -76,6 +76,8 @@ Bei Breaking Changes erst Migration, dann API deployen.
 ---
 
 ## 3. Backup & Restore
+
+> **Seit 1. Dezember 2026** sichert `/usr/local/bin/backup-all.sh` täglich um 02:30 alle drei Systeme (Datenbank-Dumps, Volumes, Konfigurationen) nach `/mnt/data/backups/daily` (14 Tage) und verschlüsselt nach Infomaniak Swiss Backup. Die folgenden manuellen Beispiele bleiben als Referenz gültig, die Pfade (`/opt/klopilot/backups`) sind jedoch nur Beispiele. Wiederherstellung: [`INFRASTRUCTURE.md`](INFRASTRUCTURE.md#backup-und-wiederherstellung).
 
 ### 3.1 PostgreSQL Backup
 
