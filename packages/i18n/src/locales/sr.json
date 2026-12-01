@@ -298,6 +298,7 @@
     "login_required": "Najpre se prijavi na kartici Profil.",
     "location_denied": "Nema pristupa lokaciji",
     "location_failed": "Lokacija nije mogla da se utvrdi",
+    "location_coarse": "Tvoja lokacija je samo približna (tačnost oko {{km}} km). Ako nije tačna, pomeri mapu.",
     "generic": "Nepoznata greška",
     "upload_failed": "Otpremanje nije uspelo"
   },

@@ -298,6 +298,7 @@
     "login_required": "Please sign in on the Profile tab first.",
     "location_denied": "No location access",
     "location_failed": "Could not determine location",
+    "location_coarse": "Your location is only approximate (accuracy about {{km}} km). If it is wrong, move the map.",
     "generic": "Unknown error",
     "upload_failed": "Upload failed"
   },

@@ -298,6 +298,7 @@
     "login_required": "Të lutemi hyr fillimisht te skeda Profili.",
     "location_denied": "Pa akses në vendndodhje",
     "location_failed": "Vendndodhja nuk u përcaktua dot",
+    "location_coarse": "Vendndodhja jote është vetëm e përafërt (saktësia rreth {{km}} km). Nëse nuk është e saktë, lëviz hartën.",
     "generic": "Gabim i panjohur",
     "upload_failed": "Ngarkimi dështoi"
   },

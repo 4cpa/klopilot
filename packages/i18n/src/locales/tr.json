@@ -298,6 +298,7 @@
     "login_required": "Lütfen önce Profil sekmesinden giriş yap.",
     "location_denied": "Konum erişimi yok",
     "location_failed": "Konum belirlenemedi",
+    "location_coarse": "Konumun yalnızca yaklaşık olarak belirlendi (doğruluk yaklaşık {{km}} km). Doğru değilse haritayı kaydır.",
     "generic": "Bilinmeyen hata",
     "upload_failed": "Yükleme başarısız"
   },

@@ -298,6 +298,7 @@
     "login_required": "Bitte zuerst im Profil-Tab anmelden.",
     "location_denied": "Kein Standortzugriff",
     "location_failed": "Standort konnte nicht ermittelt werden",
+    "location_coarse": "Dein Standort ist nur ungefähr bestimmt (Genauigkeit ca. {{km}} km). Falls er nicht stimmt, verschiebe die Karte.",
     "generic": "Unbekannter Fehler",
     "upload_failed": "Upload fehlgeschlagen"
   },

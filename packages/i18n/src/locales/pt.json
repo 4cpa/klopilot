@@ -298,6 +298,7 @@
     "login_required": "Por favor inicia sessão no separador Perfil primeiro.",
     "location_denied": "Sem acesso à localização",
     "location_failed": "Não foi possível determinar a localização",
+    "location_coarse": "A tua localização é apenas aproximada (precisão de cerca de {{km}} km). Se estiver errada, move o mapa.",
     "generic": "Erro desconhecido",
     "upload_failed": "Upload falhou"
   },

@@ -298,6 +298,7 @@
     "login_required": "Logg inn på Profil-fanen først.",
     "location_denied": "Ingen tilgang til plassering",
     "location_failed": "Kunne ikke bestemme plasseringen",
+    "location_coarse": "Plasseringen din er bare omtrentlig (nøyaktighet ca. {{km}} km). Hvis den er feil, flytt kartet.",
     "generic": "Ukjent feil",
     "upload_failed": "Opplasting mislyktes"
   },

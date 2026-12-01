@@ -298,6 +298,7 @@
     "login_required": "Skráðu þig fyrst inn í Prófíll-flipanum.",
     "location_denied": "Engin aðgangur að staðsetningu",
     "location_failed": "Ekki tókst að ákvarða staðsetningu",
+    "location_coarse": "Staðsetning þín er aðeins áætluð (nákvæmni um {{km}} km). Ef hún er röng skaltu færa kortið.",
     "generic": "Óþekkt villa",
     "upload_failed": "Upphleðsla mistókst"
   },

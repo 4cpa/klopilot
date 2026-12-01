@@ -298,6 +298,7 @@
     "login_required": "Te rugăm să te autentifici mai întâi în fila Profil.",
     "location_denied": "Fără acces la locație",
     "location_failed": "Locația nu a putut fi determinată",
+    "location_coarse": "Locația ta este doar aproximativă (precizie de aproximativ {{km}} km). Dacă nu este corectă, mută harta.",
     "generic": "Eroare necunoscută",
     "upload_failed": "Încărcarea a eșuat"
   },
